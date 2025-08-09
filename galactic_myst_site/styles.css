@@ -1,0 +1,43 @@
+/* Simple, responsive, no-framework layout */
+:root{
+  --bg:#0b0f14;
+  --panel:#111722;
+  --text:#d9e2ef;
+  --muted:#9fb3c8;
+  --accent:#7fd1ff;
+  --card:#0f1622;
+  --border:#1e2a3a;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:280px;background:var(--panel);
+  border-right:1px solid var(--border);padding:20px;overflow:auto;
+  transition:transform .25s ease;
+}
+.sidebar.closed{ transform:translateX(-100%); }
+.sidebar .brand{font-weight:700;font-size:20px;margin-bottom:12px}
+.sidebar nav{display:flex;flex-direction:column;gap:8px}
+.sidebar nav a{padding:8px 10px;border-radius:6px;color:var(--muted)}
+.sidebar nav a:hover{background:var(--card);color:var(--text)}
+.sidebar .collapse{
+  position:fixed;left:260px;bottom:20px;background:var(--card);border:1px solid var(--border);
+  color:var(--text);padding:8px 10px;border-radius:6px;cursor:pointer;
+}
+
+.content{margin-left:300px;padding:32px;max-width:1000px}
+h1,h2{margin:0 0 12px 0}
+h1{font-size:32px} h2{font-size:24px} h3{font-size:18px}
+.keypoints{padding-left:18px}
+.card{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:10px;margin:14px 0}
+footer{margin:60px 0 20px;color:var(--muted)}
+
+@media (max-width: 900px){
+  .content{margin-left:0}
+  .sidebar{transform:translateX(-100%)}
+  .sidebar .collapse{left:20px}
+}
